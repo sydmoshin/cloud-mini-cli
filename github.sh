@@ -10,8 +10,11 @@ if [ -z "$1" ]; then
 fi
 
 REPO_NAME=$1
-USER_NAME="YOUR_GITHUB_USERNAME"  # Change this to your GitHub username
-GITHUB_TOKEN="YOUR_GITHUB_TOKEN"  # Use your GitHub Personal Access Token
+
+# Prompt for GitHub username and token
+read -p "Enter your GitHub Username: " USER_NAME
+read -sp "Enter your GitHub Personal Access Token (PAT): " GITHUB_TOKEN
+echo
 
 # Initialize Git repository
 echo "🔧 Initializing Git repository..."
