@@ -46,9 +46,16 @@ else
     echo "🔄 Repository already exists on GitHub."
 fi
 
-# Add GitHub remote
-echo "🔗 Adding GitHub remote..."
-git remote add origin "https://github.com/$USER_NAME/$REPO_NAME.git"
+# Check if remote origin exists
+REMOTE_EXISTS=$(git remote get-url origin 2>/dev/null)
+
+if [ -z "$REMOTE_EXISTS" ]; then
+    # Add GitHub remote if not already set
+    echo "🔗 Adding GitHub remote..."
+    git remote add origin "https://github.com/$USER_NAME/$REPO_NAME.git"
+else
+    echo "🔗 Remote origin already exists."
+fi
 
 # Push the code to GitHub
 echo "🚀 Pushing to GitHub..."
