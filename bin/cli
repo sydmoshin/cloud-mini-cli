@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure plugin is provided
+PLUGIN_NAME="$1"
+PLUGIN_SCRIPT="plugins/$PLUGIN_NAME.sh"
+
+# Check if plugin exists and source it
+if [[ -f "$PLUGIN_SCRIPT" ]]; then
+    source "$PLUGIN_SCRIPT" "${@:2}"
+else
+    echo "❌ Plugin '$PLUGIN_NAME' not found in plugins directory"
+    exit 1
+fi
