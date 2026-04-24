@@ -16,9 +16,13 @@ read -p "Enter your GitHub Username: " USER_NAME
 read -sp "Enter your GitHub Personal Access Token (PAT): " GITHUB_TOKEN
 echo
 
-# Initialize Git repository
-echo "🔧 Initializing Git repository..."
-git init
+# Initialize Git repository (if not already initialized)
+if [ ! -d ".git" ]; then
+    echo "🔧 Initializing Git repository..."
+    git init
+else
+    echo "🔧 Git repository already initialized."
+fi
 
 # Add files to the repository
 echo "📦 Adding files to the repository..."
@@ -28,11 +32,19 @@ git add .
 echo "📝 Committing changes..."
 git commit -m "Initial commit with cloud-mini-cli project"
 
-# Create repository on GitHub via API
-echo "📡 Creating repository on GitHub..."
-curl -u "$USER_NAME:$GITHUB_TOKEN" \
-    https://api.github.com/user/repos \
-    -d "{\"name\":\"$REPO_NAME\"}"
+# Check if the repository already exists on GitHub
+REPO_EXISTS=$(curl -s -o /dev/null -w "%{http_code}" -u "$USER_NAME:$GITHUB_TOKEN" "https://api.github.com/repos/$USER_NAME/$REPO_NAME")
+
+if [ "$REPO_EXISTS" -eq 404 ]; then
+    # Create repository on GitHub if it doesn't exist
+    echo "📡 Repository does not exist. Creating repository on GitHub..."
+    curl -u "$USER_NAME:$GITHUB_TOKEN" \
+        https://api.github.com/user/repos \
+        -d "{\"name\":\"$REPO_NAME\"}"
+    echo "✅ Repository created successfully."
+else
+    echo "🔄 Repository already exists on GitHub."
+fi
 
 # Add GitHub remote
 echo "🔗 Adding GitHub remote..."
